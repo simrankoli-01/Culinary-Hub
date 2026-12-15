@@ -1,6 +1,4 @@
 import { createContext, useEffect, useState } from "react"
-import { IoIosFastforward } from "react-icons/io"
-
 export const RecipesContext = createContext()
 
 export const RecipeProvider = ({ children }) => {
@@ -12,18 +10,18 @@ export const RecipeProvider = ({ children }) => {
     useEffect(() => {
         const getRecipes = async () => {
             try {
-                const res = await fetch('https://dummyjson.com/recipes')
+                const res = await fetch('/api/dummyjson/recipes')
 
                 if (!res.ok) {
                     throw new Error(`HTTPS Error: ${res.status}`)
                 }
 
                 const data = await res.json()
-                // console.log(data)
-                setRecipe(data.recipes)
+                setRecipe(Array.isArray(data.recipes) ? data.recipes : [])
+                setError(null)
             } catch (error) {
                 setError(error.message)
-                console.log(error);
+                setRecipe([])
             } finally{
                 setLoading(false)
             }
@@ -37,7 +35,9 @@ export const RecipeProvider = ({ children }) => {
                 recipe,
                 setRecipe,
                 favourite,
-                setFavourite
+                setFavourite,
+                loading,
+                error
             }}
         >
             {children}

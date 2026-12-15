@@ -7,4 +7,22 @@ export default defineConfig({
   plugins: [react(),
     tailwindcss()
   ],
+  server: {
+    proxy: {
+      '/api/dummyjson': {
+        target: 'https://dummyjson.com',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/dummyjson/, ''),
+      },
+    },
+  },
+  preview: {
+    proxy: {
+      '/api/dummyjson': {
+        target: 'https://dummyjson.com',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/dummyjson/, ''),
+      },
+    },
+  },
 })
