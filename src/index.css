@@ -1,1 +1,18 @@
 @import "tailwindcss";
+
+@font-face {
+    font-family: kyrilla;
+    src: url(./Fonts/Kyrilla.ttf);
+}
+@font-face {
+    font-family: baltime;
+    src: url(./Fonts/Baltime.otf);
+}
+@font-face {
+    font-family: aurora;
+    src: url(./Fonts/Aurora.otf);
+}
+@font-face {
+    font-family: garet;
+    src: url(./Fonts/Garet-Book.otf);
+}
