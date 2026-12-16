@@ -22,7 +22,7 @@ export const RecipeProvider = ({ children }) => {
             } catch (error) {
                 setError(error.message)
                 setRecipe([])
-            } finally{
+            } finally {
                 setLoading(false)
             }
         }
