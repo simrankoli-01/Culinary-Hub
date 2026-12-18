@@ -45,7 +45,7 @@ const QuickRecipe = () => {
                     {quickRecipes.map((item, index) => (
                         <Link
                             key={item?.id || index}
-                            to={`/recipe/${item?.id}`}
+                            to={`/recipes/${item?.id}`}
                             className='group flex flex-col sm:flex-row bg-stone-50/70 hover:bg-white rounded-3xl border border-stone-200/80 overflow-hidden shadow-xs hover:shadow-xl hover:shadow-stone-900/5 hover:-translate-y-1 transition-all duration-300'
                         >
                             {/* Left / Top Image Container */}

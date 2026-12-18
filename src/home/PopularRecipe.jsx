@@ -41,7 +41,7 @@ const PopularRecipe = () => {
                     {popularRecipe.map((item, index) => (
                         <Link
                             key={item?.id || index}
-                            to={`recipe/${item?.id}`}
+                            to={`recipes/${item?.id}`}
                             className='group flex flex-col bg-white rounded-3xl border border-stone-200/80 overflow-hidden shadow-xs hover:shadow-xl hover:shadow-stone-900/5 hover:-translate-y-1.5 transition-all duration-300'
                         >
                             {/* Image Container */}

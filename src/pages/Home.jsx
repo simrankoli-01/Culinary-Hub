@@ -5,12 +5,13 @@ import { LuArrowRight, LuSparkles } from 'react-icons/lu'
 import Categories from '../home/Categories'
 import PopularRecipe from '../home/PopularRecipe'
 import QuickRecipe from '../home/QuickRecipe'
+import WhyUs from '../home/WhyUs'
 
 const Home = () => {
   return (
     <div className='min-h-screen w-full bg-stone-50'>
       {/* Hero Section */}
-      <section className='relative overflow-hidden bg-gradient-to-b from-amber-50/60 via-stone-50 to-white px-4 sm:px-8 md:px-12 pt-24 pb-16 sm:pt-28 sm:pb-20 lg:min-h-[92vh] lg:py-16 flex items-center'>
+      <section className='relative overflow-hidden bg-linear-to-b from-amber-50/60 via-stone-50 to-white px-4 sm:px-8 md:px-12 pt-24 pb-16 sm:pt-28 sm:pb-20 lg:min-h-[92vh] lg:py-16 flex items-center'>
         {/* Subtle decorative warm glow */}
         <div className='pointer-events-none absolute -top-24 right-0 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-amber-300/20 blur-3xl' />
 
@@ -88,6 +89,7 @@ const Home = () => {
       <Categories />
       <PopularRecipe />
       <QuickRecipe />
+      <WhyUs />
     </div>
   )
 }
