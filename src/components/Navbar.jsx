@@ -1,11 +1,17 @@
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 // import Cheflogo from '../assets/Chef_Logo.png'
 import {CiSearch} from 'react-icons/ci'
 import { FiMenu, FiX } from 'react-icons/fi'
 import { Link } from 'react-router'
+import { RecipesContext } from '../context/RecipesContext'
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false)
+  const { search, setSearch } = useContext(RecipesContext)
+
+  const changeHandler = (e) =>{
+    setSearch(e.target.value)
+  }
 
   return (
     <nav className='fixed top-0 left-0 z-50 w-full py-3 px-5 md:px-10 bg-white/90 backdrop-blur-md'>
@@ -37,15 +43,20 @@ const Navbar = () => {
             About
           </Link>
 
+          <Link to="/favorites" onClick={() => setMenuOpen(false)}>
+            Favs
+          </Link>
+
           {/* Search */}
-          <div className='flex items-center gap-3 bg-[#eddfca] py-2 px-4 rounded-full'>
+          <Link to='/recipes' className='flex items-center gap-3 bg-[#eddfca] py-2 px-4 rounded-full'>
             <CiSearch className='text-xl' />
             <input
+            onChange={changeHandler}
               type="text"
               placeholder="What's in your mind?"
               className='outline-none bg-transparent w-40 lg:w-48'
             />
-          </div>
+          </Link>
 
         </div>
 
@@ -76,14 +87,19 @@ const Navbar = () => {
             About
           </Link>
 
-          <div className='flex items-center gap-3 bg-[#eddfca] py-2 px-4 rounded-full'>
+          <Link to="/favorites" onClick={() => setMenuOpen(false)}>
+            Favs
+          </Link>
+
+          <Link to='/recipes' className='flex items-center gap-3 bg-[#eddfca] py-2 px-4 rounded-full'>
             <CiSearch className='text-xl' />
             <input
+            onChange={changeHandler}
               type="text"
               placeholder="What's in your mind?"
               className='outline-none bg-transparent w-full'
             />
-          </div>
+          </Link>
 
         </div>
       )}
