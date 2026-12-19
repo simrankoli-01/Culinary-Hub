@@ -18,7 +18,7 @@ const Footer = () => {
         {/* Brand */}
         <div className='lg:col-span-1'>
           <Link to="/" className='flex items-center'>
-            <h1 className='font-[aurora] font-bold text-3xl'>
+            <h1 className='font-[aurora] capitalize font-bold text-3xl'>
               culinary.
             </h1>
             <h2 className='font-[baltime] text-amber-500 text-2xl'>

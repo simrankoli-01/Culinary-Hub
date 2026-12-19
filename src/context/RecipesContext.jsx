@@ -49,7 +49,6 @@ export const RecipeProvider = ({ children }) => {
         getRecipes()
     }, [])
 
-    // Save favourites whenever the array changes
     useEffect(() => {
         localStorage.setItem('favouriteRecipes', JSON.stringify(favourite))
     }, [favourite])
